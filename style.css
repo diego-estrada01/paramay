@@ -1,0 +1,243 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+        to bottom,
+        #00112e,
+        #003c8f,
+        #0b5ed7
+    );
+}
+
+/* Luna */
+
+.luna{
+    position:absolute;
+    top:50px;
+    right:80px;
+    width:120px;
+    height:120px;
+    background:#f7f3d6;
+    border-radius:50%;
+    box-shadow:
+        0 0 20px white,
+        0 0 50px #bde0ff,
+        0 0 90px #7ec8ff;
+}
+
+/* Estrellas */
+
+.estrellas{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(#dbeafe 2px, transparent 2px),
+        radial-gradient(white 1px, transparent 1px);
+
+    background-size:
+        90px 90px,
+        140px 140px,
+        200px 200px;
+
+    animation:parpadeo 3s infinite alternate;
+}
+
+@keyframes parpadeo{
+    from{
+        opacity:.5;
+    }
+    to{
+        opacity:1;
+    }
+}
+
+/* Meteoritos */
+
+.meteorito{
+    position:absolute;
+    width:3px;
+    height:120px;
+    background:linear-gradient(white, transparent);
+    transform:rotate(45deg);
+}
+
+.m1{
+    left:10%;
+    top:-100px;
+    animation:caer 4s linear infinite;
+}
+
+.m2{
+    left:45%;
+    top:-200px;
+    animation:caer 6s linear infinite;
+    animation-delay:2s;
+}
+
+.m3{
+    left:80%;
+    top:-150px;
+    animation:caer 5s linear infinite;
+    animation-delay:1s;
+}
+
+@keyframes caer{
+
+    from{
+        transform:translate(0,0) rotate(45deg);
+        opacity:1;
+    }
+
+    to{
+        transform:translate(500px,500px) rotate(45deg);
+        opacity:0;
+    }
+
+}
+
+/* Tarjeta */
+
+.tarjeta{
+    position:relative;
+    z-index:10;
+    width:450px;
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+    color:white;
+
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.25);
+
+    box-shadow:
+        0 0 30px rgba(255,255,255,.2),
+        0 0 60px rgba(0,150,255,.4);
+}
+
+h1{
+    margin-bottom:20px;
+    text-shadow:0 0 15px #9fd3ff;
+}
+
+p{
+    font-size:18px;
+    line-height:1.6;
+}
+
+/* Caja de regalo */
+
+.contenedor-regalo{
+    margin-top:30px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    cursor:pointer;
+}
+
+.regalo{
+    position:relative;
+    width:120px;
+    height:100px;
+    background:#2563eb;
+    border-radius:10px;
+
+    box-shadow:
+        0 0 20px #60a5fa,
+        0 0 40px rgba(96,165,250,.6);
+
+    transition:.4s;
+}
+
+.regalo:hover{
+    transform:scale(1.08);
+}
+
+.tapa{
+    position:absolute;
+    width:130px;
+    height:25px;
+    background:#3b82f6;
+    top:-15px;
+    left:-5px;
+    border-radius:8px;
+    transition:.7s;
+    transform-origin:left bottom;
+}
+
+.regalo.abierto .tapa{
+    transform:rotate(-45deg);
+}
+
+.cinta-vertical{
+    position:absolute;
+    width:14px;
+    height:100%;
+    background:#dbeafe;
+    left:53px;
+}
+
+.cinta-horizontal{
+    position:absolute;
+    width:100%;
+    height:14px;
+    background:#dbeafe;
+    top:43px;
+}
+
+.moño{
+    position:absolute;
+    width:30px;
+    height:30px;
+    border:6px solid #bfdbfe;
+    border-radius:50%;
+    top:-35px;
+    left:45px;
+
+    box-shadow:
+        -20px 0 0 -6px #bfdbfe,
+         20px 0 0 -6px #bfdbfe;
+}
+
+.texto-regalo{
+    margin-top:15px;
+    font-size:16px;
+    text-shadow:0 0 10px #93c5fd;
+}
+
+/* Mensaje */
+
+#mensaje{
+    display:none;
+    margin-top:25px;
+    padding:15px;
+    border-radius:15px;
+    background:rgba(255,255,255,.15);
+    animation:aparecer .8s;
+}
+
+@keyframes aparecer{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
